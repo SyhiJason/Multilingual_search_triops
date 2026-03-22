@@ -48,7 +48,11 @@ def fetch_body(url: str) -> str:
 
 
 def _iter_feed_entries(rss_url: str) -> Iterable[feedparser.FeedParserDict]:
-    feed = feedparser.parse(rss_url)
+    try:
+        feed = feedparser.parse(rss_url)
+    except Exception as exc:
+        print(f"  rss parse failed: {rss_url} error={exc}")
+        return []
     return getattr(feed, "entries", [])
 
 
