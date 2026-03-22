@@ -1,0 +1,31 @@
+pipeline:
+  batch_size: 10
+  max_generator_retries: 5
+  max_adversarial_retries: 5
+  fluency_threshold: 0.8
+
+models:
+  provider: "moonshot"
+  base_url: "https://api.moonshot.cn/v1"
+  model: "kimi-k2-0905-preview"
+  generator_temperature: 0.8
+  adversarial_temperature: 0.5
+  critic_temperature: 0.0
+
+storage:
+  mongodb_uri: "${MONGODB_URI}"
+  db_name: "multilingual_search"
+  collections:
+    triplets: "triplets"
+    failed: "failed_queue"
+    seeds: "seeds"
+
+deduplication:
+  enabled: true
+  minhash_threshold: 0.8
+  num_perm: 128
+
+v1_target:
+  seed_count: 100
+  min_triplets: 60
+  budget_usd: 2.0

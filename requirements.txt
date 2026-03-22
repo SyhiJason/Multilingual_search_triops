@@ -1,0 +1,13 @@
+openai>=1.0.0
+langgraph>=0.2.0
+langchain-core>=0.3.0
+pymongo[srv]>=4.6.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+datasketch>=1.6.0
+feedparser>=6.0.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+langdetect>=1.0.9
+streamlit>=1.35.0
+PyYAML>=6.0.1
